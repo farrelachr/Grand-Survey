@@ -82,6 +82,10 @@ export const DEFAULT_ADMIN_EMAILS = [
   "farrelalfachrezi@apps.ipb.ac.id",
   "1a4fadhla@apps.ipb.ac.id",
   "hamdihakim@apps.ipb.ac.id",
+  "reyfando77aulia@apps.ipb.ac.id",
+  "yudhabratama@apps.ipb.ac.id",
+  "nathanailaanggita@apps.ipb.ac.id",
+  "oktaares@apps.ipb.ac.id",
   "admin.himalkom@apps.ipb.ac.id",
 ];
 
