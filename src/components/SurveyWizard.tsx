@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { SURVEY_SECTIONS_DATA, QuestionDefinition, LikertStatement } from "@/lib/survey-questions";
-import { LIKERT_OPTIONS } from "@/lib/survey-schema";
+import { LIKERT_OPTIONS, NIM_REGEX } from "@/lib/survey-schema";
 import { submitSurvey } from "@/app/actions/survey";
 import {
   ArrowLeft,
@@ -132,8 +132,8 @@ export function SurveyWizard({
         const minChars = q.minChars || 2;
         if (!val || typeof val !== "string" || val.trim().length < minChars) {
           currentErrors[q.id] = `Isian wajib diisi (minimal ${minChars} karakter).`;
-        } else if (q.id === "nim" && !/^M0403\d{5,7}$/i.test(val.trim())) {
-          currentErrors[q.id] = "Format NIM tidak valid. Gunakan format M0403xxxxxx.";
+        } else if (q.id === "nim" && !NIM_REGEX.test(val.trim())) {
+          currentErrors[q.id] = "Format NIM tidak valid. Gunakan format M0403xxxxxx atau Gxxxxxxxxxx.";
         } else if (q.id === "whatsapp_number" && !/^(https?:\/\/)?wa\.me\/62\d{8,14}$/i.test(val.trim())) {
           currentErrors[q.id] = "Format WhatsApp tidak valid. Gunakan format wa.me/62xxx (contoh: wa.me/6281234567890).";
         }
@@ -177,7 +177,7 @@ export function SurveyWizard({
         if (!val || typeof val !== "string" || val.trim().length < minChars) {
           return false;
         }
-        if (q.id === "nim" && !/^M0403\d{5,7}$/i.test(val.trim())) {
+        if (q.id === "nim" && !NIM_REGEX.test(val.trim())) {
           return false;
         }
         if (q.id === "whatsapp_number" && !/^(https?:\/\/)?wa\.me\/62\d{8,14}$/i.test(val.trim())) {
@@ -480,7 +480,7 @@ export function SurveyWizard({
                   <div className="flex justify-between items-center mt-1 text-[11px] text-[#737A74]">
                     <span>
                       {q.id === "nim"
-                        ? "Format wajib: M0403xxxxxx"
+                        ? "Format wajib: M0403xxxxxx atau Gxxxxxxxxxx"
                         : q.id === "whatsapp_number"
                         ? "Format wajib: wa.me/62xxx"
                         : q.minChars

@@ -254,12 +254,30 @@ describe("Scoring Engine - Unit Tests", () => {
       expect(invalidWa.error.issues[0].message).toContain("Format WhatsApp tidak valid");
     }
 
-    // Valid alternate formats
+    // Valid alternate formats (including G-prefixed NIM)
     const validWaUrl = SurveySubmissionSchema.safeParse({
       ...mockBaseAnswers,
       whatsapp_number: "https://wa.me/6281234567890",
       nim: "m0403241015",
     });
     expect(validWaUrl.success).toBe(true);
+
+    const validNimG = SurveySubmissionSchema.safeParse({
+      ...mockBaseAnswers,
+      nim: "G6401231001",
+    });
+    expect(validNimG.success).toBe(true);
+
+    const validNimGLower = SurveySubmissionSchema.safeParse({
+      ...mockBaseAnswers,
+      nim: "g64190001",
+    });
+    expect(validNimGLower.success).toBe(true);
+
+    const invalidNimG = SurveySubmissionSchema.safeParse({
+      ...mockBaseAnswers,
+      nim: "G123",
+    });
+    expect(invalidNimG.success).toBe(false);
   });
 });

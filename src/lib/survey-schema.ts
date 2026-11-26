@@ -84,6 +84,8 @@ export const SECTIONS: SectionMeta[] = [
   },
 ];
 
+export const NIM_REGEX = /^(M0403\d{5,7}|G\d{8,11})$/i;
+
 // Zod Schema for Complete Survey Submission
 export const SurveySubmissionSchema = z.object({
   // Section 1: Profil (5 items)
@@ -91,7 +93,7 @@ export const SurveySubmissionSchema = z.object({
   nim: z
     .string()
     .trim()
-    .regex(/^M0403\d{5,7}$/i, "Format NIM tidak valid. Gunakan format M0403xxxxxx."),
+    .regex(NIM_REGEX, "Format NIM tidak valid. Gunakan format M0403xxxxxx atau Gxxxxxxxxxx."),
   cohort_confirmation: z.enum(["60", "61", "62", "63"], {
     message: "Pilih angkatan Anda (60, 61, 62, atau 63).",
   }),

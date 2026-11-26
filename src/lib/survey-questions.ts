@@ -57,10 +57,10 @@ export const SURVEY_SECTIONS_DATA: SectionContent[] = [
       {
         id: "nim",
         title: "NIM (Nomor Induk Mahasiswa)",
-        description: "Masukkan NIM resmi Anda dengan format M0403xxxxxx.",
+        description: "Masukkan NIM resmi Anda dengan format M0403xxxxxx atau Gxxxxxxxxxx.",
         type: "text",
-        placeholder: "M0403xxxxxx",
-        minChars: 10,
+        placeholder: "M0403xxxxxx atau Gxxxxxxxxxx",
+        minChars: 9,
       },
       {
         id: "cohort_confirmation",
