@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import { IS_SURVEY_CLOSED } from "@/lib/survey-schema";
 
 export default async function HomePage() {
   const supabase = await createClient();
@@ -50,6 +51,11 @@ export default async function HomePage() {
                   <span>Lihat Hasil & Jawaban Saya</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
+              ) : IS_SURVEY_CLOSED ? (
+                <div className="w-full sm:w-auto inline-flex items-center gap-2.5 bg-[#FAF5EB] border border-[#D5A85B]/40 text-[#5C4314] px-5 py-3 rounded text-sm font-medium">
+                  <Lock className="w-4 h-4 shrink-0 text-[#B88728]" />
+                  <span>Periode survei telah ditutup dan tidak lagi menerima responden baru.</span>
+                </div>
               ) : (
                 <Link
                   href={user ? "/survey" : "/login"}

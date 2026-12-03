@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const SURVEY_VERSION = "2026.1";
 export const SCORING_VERSION = "2.0.0";
+export const IS_SURVEY_CLOSED = true;
 
 export const LIKERT_OPTIONS = [
   { value: 1, label: "Sangat Tidak Setuju" },

@@ -2,7 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { SurveySubmissionSchema, SURVEY_VERSION, SurveySubmissionPayload } from "@/lib/survey-schema";
+import { SurveySubmissionSchema, SURVEY_VERSION, IS_SURVEY_CLOSED, SurveySubmissionPayload } from "@/lib/survey-schema";
 import { calculateDependencyScore } from "@/lib/scoring";
 import { validateStudentEmail, isAdminEmail } from "@/lib/auth-validation";
 import { syncSubmissionToGoogleSheets } from "@/lib/google-sheets";
@@ -16,6 +16,13 @@ export interface SubmitSurveyResult {
 
 export async function submitSurvey(data: unknown): Promise<SubmitSurveyResult> {
   try {
+    if (IS_SURVEY_CLOSED) {
+      return {
+        success: false,
+        error: "Periode pengisian Grand Survey HIMALKOM 2026 telah ditutup dan tidak lagi menerima responden baru.",
+      };
+    }
+
     // 1. Authenticate user from server session
     const supabase = await createClient();
     const {

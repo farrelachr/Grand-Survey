@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import { isAdminEmail } from "@/lib/auth-validation";
+import { IS_SURVEY_CLOSED } from "@/lib/survey-schema";
 
 export async function Header() {
   const supabase = await createClient();
@@ -71,21 +72,21 @@ export async function Header() {
               <span className="text-xs text-[#737A74] hidden md:inline truncate max-w-[160px]">
                 {user.email}
               </span>
-              {userSubmissionId && !isAdmin ? (
+              {userSubmissionId && (!isAdmin || IS_SURVEY_CLOSED) ? (
                 <Link
                   href={`/result/${userSubmissionId}`}
                   className="bg-[#174C3C] text-white px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded text-xs sm:text-sm font-medium hover:bg-[#123B2F] transition-colors whitespace-nowrap shadow-xs"
                 >
                   Hasil Saya
                 </Link>
-              ) : (
+              ) : !IS_SURVEY_CLOSED ? (
                 <Link
                   href="/survey"
                   className="bg-[#174C3C] text-white px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded text-xs sm:text-sm font-medium hover:bg-[#123B2F] transition-colors whitespace-nowrap shadow-xs"
                 >
                   Kuesioner
                 </Link>
-              )}
+              ) : null}
             </div>
           ) : (
             <Link
